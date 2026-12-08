@@ -1,53 +1,9 @@
 __pycache__/
-*.py[cod]
-hepdataset.egg-info/
-build/
 .pytest_cache/
-dist/
-HepDataset_Old/
 HepDataset/
-HepDatasetSplitFlavour/
-*.pid
-
-src/utils/*
-
-examples/study2/zz_incl_4L/**
-!examples/study2/zz_incl_4L/**/
-!examples/study2/zz_incl_4L/**/*.root
-!examples/study2/zz_incl_4L/**/*.lhe.gz
-!examples/study2/zz_incl_4L/**/parton_systematics.log
-examples/study2/zz_offshell_4L/**
-!examples/study2/zz_offshell_4L/**/
-!examples/study2/zz_offshell_4L/**/*.root
-!examples/study2/zz_offshell_4L/**/*.lhe.gz
-!examples/study2/zz_offshell_4L/**/parton_systematics.log
-examples/study2/zz_interference_madspin2/**
-!examples/study2/zz_interference_madspin2/**/
-!examples/study2/zz_interference_madspin2/**/*.root
-!examples/study2/zz_interference_madspin2/**/*.lhe.gz
-!examples/study2/zz_interference_madspin2/**/parton_systematics.log
-examples/study2/zz_ll_4L/**
-!examples/study2/zz_ll_4L/**/
-!examples/study2/zz_ll_4L/**/*.root
-!examples/study2/zz_ll_4L/**/*.lhe.gz
-!examples/study2/zz_ll_4L/**/parton_systematics.log
-examples/study2/zz_lt_4L/**
-!examples/study2/zz_lt_4L/**/
-!examples/study2/zz_lt_4L/**/*.root
-!examples/study2/zz_lt_4L/**/*.lhe.gz
-!examples/study2/zz_lt_4L/**/parton_systematics.log
-examples/study2/zz_tt_4L/**
-!examples/study2/zz_tt_4L/**/
-!examples/study2/zz_tt_4L/**/*.root
-!examples/study2/zz_tt_4L/**/*.lhe.gz
-!examples/study2/zz_tt_4L/**/parton_systematics.log
-
-# from madgraph runs
-py.py
-nsqso_born.inc
-
-# Ignore .eps files from diagrams drawing
-*.eps
 
 # Sphinx build output
 docs/_build/
+
+# parsed-card cache written next to a samples card
+*.out.json

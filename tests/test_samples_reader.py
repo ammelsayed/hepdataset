@@ -176,7 +176,9 @@ Signal:
 
     @staticmethod
     def test_example_card_missing_roots_yields_empty_dicts(samples_card, capsys):
-        data = SamplesReader(str(samples_card)).read()
+        reader = SamplesReader(str(samples_card))
+        reader.auto_save = False  # keep the tests directory free of a .out.json cache
+        data = reader.read()
         assert data == {"Background": {}, "Signal": {}}
 
     @staticmethod

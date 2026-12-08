@@ -1,0 +1,71 @@
+##################################################################
+##
+## Readout-features card for the study1 four-lepton integration tests.
+##
+## The card is deliberately narrow. study1 selects four prompt leptons
+## and measures m4l, so four lepton slots, a fat-jet pair, four small-R
+## jets and MET are enough to exercise every branch family the reader
+## generates, without booking thousands of empty columns.
+##
+## Validate the card with
+##
+##   hepds check_features readout_features.yml
+##
+##################################################################
+
+#================================================================#
+objects:
+#================================================================#
+
+  Lepton:
+    count: 4
+    representations: ["Lepton"]
+    kinematics: ["ElectronTag", "MuonTag", "Pt", "Eta", "Phi", "M", "Energy", "Charge", "IsolationVar"]
+
+  FatJet:
+    count: 2
+    representations: ["FatJet"]
+    kinematics: ["Pt", "Eta", "Phi", "M", "Tau21", "Tau32"]
+
+  Jet:
+    count: 4
+    representations: ["Jet"]
+    kinematics: ["Pt", "Eta", "Phi", "M"]
+
+  MET:
+    count: 1
+    representations: ["MET"]
+    kinematics: ["MET", "Eta", "Phi"]
+
+
+#================================================================#
+event-variables:
+#================================================================#
+
+  global_scalars: ["HT", "LT", "ST", "Meff", "Significance_MET"]
+
+  event_shapes: ["Sphericity", "Aplanarity", "Circularity", "Centrality"]
+
+
+#================================================================#
+multi-objects:
+#================================================================#
+
+  # The four-lepton invariant mass is a four-body combination, so Nmax
+  # reaches 4. Lepton pairs also carry the OS/SS and same-flavour flags
+  # that define the 4e, 4mu and 2e2mu channels.
+  Nmax: 4
+
+  combo_set: ["Lepton", "MET"]
+
+  include_same_represenations: True
+
+  basic_kinematics  : ["Pt", "M"]
+
+  2body_kinematics  : ["DeltaR", "DeltaPhi", "DeltaEta", "MtW", "isOSSF", "isSSSF"]
+
+  include_mt2: False
+  mt2_object_types: ["Lepton"]
+
+  include_trival_kinematics: False
+  trival_kinematics : ["Sphericity", "Aplanarity", "Circularity", "Centrality", "ScalarSumPT"]

@@ -1,0 +1,23 @@
+#
+# study1 run card
+#
+# One file that names every other card, so a full dataset is produced with
+#
+#   hepds make config_hepds.yml
+#
+# Paths are resolved against the directory holding this card.
+#
+
+# Framework used to read the .root files. The structure of each file is
+# declared per sample in samples.yml, and together they select the loop:
+# pyroot + delphes -> hepdataset.loops.pyroot.delphes.adaptive
+backend: pyroot
+
+samples: samples.yml
+readout_features: readout_features.yml
+object_selection: null            # not implemented yet
+event_selection: event_selection.yml
+
+output:
+  directory: HepDataset
+  luminosity: 400.0               # fb^-1
