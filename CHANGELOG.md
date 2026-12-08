@@ -10,7 +10,9 @@ than continued.
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-08
+## [0.1.1] - 2026-12-08
+
+Development release, not the official one.
 
 ### Added
 

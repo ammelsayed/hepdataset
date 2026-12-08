@@ -9,6 +9,10 @@ permissions:
 
 jobs:
   release-build:
+    # A release marked as a pre-release is a development snapshot, so it is
+    # built and archived here but never uploaded to PyPI. Promote it by
+    # clearing the pre-release flag on the release itself.
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
 
     steps:
