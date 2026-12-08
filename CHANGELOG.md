@@ -10,6 +10,11 @@ than continued.
 
 ## [Unreleased]
 
+### Added
+
+- `hepds --version`, which prints the version of the installed distribution and
+  is read from the package metadata rather than a constant in the source tree.
+
 ## [0.1.0]
 
 First release of the restarted line. It carries the restructure of the source

@@ -3,6 +3,7 @@ Command line entry point of HepDataset.
 
 Usage:
     hepds <SUBCOMMAND> [ARGS...]
+    hepds --version
 
 If the first token is not a known subcommand it is treated as an argument of
 ``make``, so ``hepds config_hepds.yml`` and ``hepds make config_hepds.yml`` are
@@ -11,6 +12,7 @@ the same command.
 
 import sys
 from importlib import import_module
+from importlib.metadata import PackageNotFoundError, version as package_version
 
 
 SUBCOMMANDS = {
@@ -43,6 +45,14 @@ GROUPS = (
 )
 
 
+def _version():
+    """Version of the installed distribution, as reported by --version."""
+    try:
+        return package_version("hepdataset")
+    except PackageNotFoundError:
+        return "unknown"
+
+
 def _print_help():
     print(__doc__.strip())
     for title, names in GROUPS:
@@ -50,6 +60,7 @@ def _print_help():
         for name in names:
             print("  %s" % name)
     print("\nRun 'hepds <subcommand> --help' for the options of a subcommand.")
+    print("Run 'hepds --version' for the installed version.")
 
 
 def main():
@@ -57,6 +68,10 @@ def main():
 
     if not argv or argv[0] in ("-h", "--help"):
         _print_help()
+        return 0
+
+    if argv[0] in ("--version", "-V"):
+        print("hepds %s" % _version())
         return 0
 
     sub, rest = argv[0], argv[1:]

@@ -20,6 +20,10 @@ hepds pyroot.delphes.adaptive
 When the first argument is not one of them it is passed to `make`, so
 `hepds config_hepds.yml` and `hepds make config_hepds.yml` are the same command.
 
+`hepds --version` prints the version of the installed package and reads nothing
+else, so it works before any card exists. `hepds --help` lists the subcommands
+grouped by purpose.
+
 ## Configuration cards
 
 A run is described by four YAML cards. Only the first and the last two are
