@@ -1,87 +1,53 @@
 #
-# use:
-#   nL  :  total number of leptons (no requirment on lepton flavour)
-#   ne  :  Number of electrons
-#   nmu :  Number of muons
-#   QL  :  absolute total charge of the leptons
-#   nj  :  Number of jets
-#   nbj :  Number of b-jets
-#   ncj :  Number of b-jets
-#   ntj :  Number of tau-jets
-#   nJ  :  Number of Fatjets
+# Packaged default event-selection card.
+#
+# Every channel holds regions, every region carries one boolean requirement,
+# and the regions of a card must be mutually exclusive. The requirement is
+# evaluated against the event variables below, so channels are written in
+# terms of lepton multiplicity and charge only.
+#
+# Event variables
+#
+#   nL      total number of leptons, flavour blind
+#   nEle    number of electrons
+#   nMu     number of muons
+#   QL      absolute total charge of the leptons
+#   nFatJ   number of fat-jets
+#   nJ      number of small-R jets, not filled yet
+#   nBJ     number of b-jets, not filled yet
+#   nCJ     number of c-jets, not filled yet
+#   nTauJ   number of tau-jets, not filled yet
+#   nEle1 ... nEle5   electrons among the leading n leptons in pT
+#   nMu1  ... nMu5    muons among the leading n leptons in pT
+#
+# The card is a template. Copy it into an analysis folder and edit the regions
+# there, since a four-lepton analysis needs a 4L channel that this card lacks.
+#
 
 Channels:
 # ===============================================================
   0L:
     Regions:
-      J:
-        requirement: nJ == 1
-      JJ:
-        requirement: nJ == 2
-      JJJ:
-        requirement: nJ >= 3
+      empty:
+        requirement: (nL == 0)
 # ===============================================================
   1L:
     Regions:
-      e:
-        requirement: (ne == 1) & (nmu == 0) & (nJ == 0)
-      mu:
-        requirement: (ne == 0) & (nmu == 1) & (nJ == 0)
       lep:
-        requirement: (nL == 1) & (nJ == 0)
-# ----------------------------------------------------------------
-      eJ:
-        requirement: (ne == 1) & (nmu == 0) & (nJ == 1)
-      muJ:
-        requirement: (ne == 0) & (nmu == 1) & (nJ == 1)
-      lepJ:
-        requirement: (nL == 1) & (nJ == 1)
-# ----------------------------------------------------------------
-      eJJ:
-        requirement: (ne == 1) & (nmu == 0) & (nJ >= 2)
-      muJJ:
-        requirement: (ne == 0) & (nmu == 1) & (nJ >= 2)
-      lepJJ:
-        requirement: (nL == 1) & (nJ >= 2)
+        requirement: (nL == 1)
 # ===============================================================
   2OSL:
     Regions:
-      ee:
-        requirement: (ne == 2) & (nmu == 0) & (QL == 0) & (nJ == 0)
-      emu:
-        requirement: (ne == 1) & (nmu == 1) & (QL == 0) & (nJ == 0)
-      mumu:
-        requirement: (ne == 0) & (nmu == 2) & (QL == 0) & (nJ == 0)
       leplep:
-        requirement: (nL == 2) & (QL == 0) & (nJ == 0)
-# ----------------------------------------------------------------
-      leplepJ:
-        requirement: (nL == 2) & (QL == 0) & (nJ >= 1)
+        requirement: (nL == 2) & (QL == 0)
 # ===============================================================
   2SSL:
     Regions:
-      ee:
-        requirement: (ne == 2) & (nmu == 0) & (QL == 2) & (nJ == 0)
-      emu:
-        requirement: (ne == 1) & (nmu == 1) & (QL == 2) & (nJ == 0)
-      mumu:
-        requirement: (ne == 0) & (nmu == 2) & (QL == 2) & (nJ == 0)
       leplep:
-        requirement: (nL == 2) & (QL == 2) & (nJ == 0)
-# ----------------------------------------------------------------
-      leplepJ:
-        requirement: (nL == 2) & (QL == 2) & (nJ >= 1)
+        requirement: (nL == 2) & (QL == 2)
 # ===============================================================
   3L:
     Regions:
-      eee:
-        requirement: (ne == 3) & (nmu == 0)
-      eemu:
-        requirement: (ne == 2) & (nmu == 1)
-      emumu:
-        requirement: (ne == 1) & (nmu == 2)
-      mumumu:
-        requirement: (ne == 0) & (nmu == 3)
       lepleplep:
         requirement: (nL == 3)
 # ===============================================================
