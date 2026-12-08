@@ -46,3 +46,6 @@ nsqso_born.inc
 
 # Ignore .eps files from diagrams drawing
 *.eps
+
+# parsed-card cache written next to a samples card
+*.out.json

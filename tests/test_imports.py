@@ -34,6 +34,11 @@ def test_cli_subcommand_list():
 
     expected = {
         "make",
+        "check",
+        "check_samples",
+        "check_features",
+        "check_objectsel",
+        "check_eventsel",
         "samples_reader",
         "merge_samples",
         "pyroot.delphes.basic1",
