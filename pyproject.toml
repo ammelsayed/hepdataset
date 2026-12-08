@@ -69,6 +69,7 @@ dev = [
 ]
 
 [project.scripts]
+hepds = "hepdataset.cli:main"
 hepdataset = "hepdataset.cli:main"
 
 [tool.pytest.ini_options]
