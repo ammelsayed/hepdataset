@@ -115,7 +115,29 @@ LOOP_ARGUMENTS = {
             help="Path to the branches configuration YAML.",
         ),
     ),
+    "event_selection_config_path": dict(
+        cli="--event-selection-config-path",
+        default=None,
+        kwargs=dict(
+            type=str,
+            metavar="",
+            help="Path to the event-selection card. Omit to use the packaged default.",
+        ),
+    ),
 }
+
+def add_loop_arguments(parser):
+    """Register every loop argument described in LOOP_ARGUMENTS on `parser`."""
+    for key, spec in LOOP_ARGUMENTS.items():
+        cli = spec["cli"]
+        if cli.startswith("-"):
+            parser.add_argument(cli, dest=key, default=spec["default"], **spec["kwargs"])
+        else:
+            # positional: the attribute on the namespace must still be named `key`
+            kwargs = dict(spec["kwargs"])
+            kwargs.setdefault("metavar", cli)
+            parser.add_argument(dest=key, **kwargs)
+    return parser
 
 def apply_loop_defaults(loop_args):
     """Fill in defaults for every LOOP_ARGUMENTS key the caller did not supply."""

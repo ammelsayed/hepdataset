@@ -14,6 +14,8 @@ from hepdataset.kinematics         import EventShapes, Centrality, MtW
 def loop_tree(**loop_args):
     inputRootFile = loop_args["inputRootFile"]
     collect_summary = loop_args.pop("collect_summary", False)
+    # Selection summaries are written once, by the parent, never by a worker
+    write_metadata = loop_args.pop("write_metadata", True)
     # A worker returns trees only when asked; the orchestrator reads paths instead
     return_trees = loop_args.pop("return_trees", True)
 
@@ -31,6 +33,8 @@ def loop_tree(**loop_args):
     output_dir = loop_args["output_dir"]
     output_file_name = loop_args["output_file_name"]
     luminosity = loop_args["luminosity"]
+    branches_config_path = loop_args["branches_config_path"]
+    event_selection_config_path = loop_args["event_selection_config_path"]
     
     # Branches to read
     Electron_branch  = TreeReader.UseBranch("Electron")
@@ -50,7 +54,7 @@ def loop_tree(**loop_args):
     int_branch_names = BR.get_int_branch_names()
 
     # Analysis channel bookkeeping
-    eventSel = EventSelector()
+    eventSel = EventSelector(event_selection_config_path)
     ac_keys, ac_dict = eventSel.ac_keys, eventSel.ac_dict
 
     # Initialize object selector

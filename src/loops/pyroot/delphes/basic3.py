@@ -27,6 +27,7 @@ def loop_tree(**loop_args):
     output_dir = loop_args["output_dir"]
     output_file_name = loop_args["output_file_name"]
     luminosity = loop_args["luminosity"]
+    event_selection_config_path = loop_args["event_selection_config_path"]
     
     # Branches to read
     Electron_branch  = TreeReader.UseBranch("Electron")
@@ -47,7 +48,7 @@ def loop_tree(**loop_args):
     branch_names += ["weight", "gen_weight"]
 
     # Analysis channel bookkeeping
-    eventSel = EventSelector()
+    eventSel = EventSelector(event_selection_config_path)
     ac_keys, ac_dict = eventSel.ac_keys, eventSel.ac_dict
 
     # Initialize object selector

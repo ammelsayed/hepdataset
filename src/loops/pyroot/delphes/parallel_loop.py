@@ -269,6 +269,7 @@ def run_in_parallel(
         split_argrs["end_entry"] = start_entry + e
         
         split_argrs["collect_summary"] = True
+        split_argrs["write_metadata"] = False
 
         if merge_method == 2:
             # Workers write their chunk to the destination layout with a
