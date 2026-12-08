@@ -48,3 +48,6 @@ nsqso_born.inc
 
 # Ignore .eps files from diagrams drawing
 *.eps
+
+# Sphinx build output
+docs/_build/
