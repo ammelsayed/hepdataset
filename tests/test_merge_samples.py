@@ -1,6 +1,6 @@
-"""Tests for ROOT output merging: hepdataset.merge_samples (ROOT mocked)."""
+"""Tests for ROOT output merging: hepdataset.utils.merge_samples (ROOT mocked)."""
 
-import hepdataset.merge_samples as ms
+import hepdataset.utils.merge_samples as ms
 
 
 class TestTreeHelpers:

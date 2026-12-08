@@ -1,0 +1,184 @@
+#
+# study1 four-lepton samples, MC only
+# pp collisions at 13 TeV, MadGraph5 + Pythia8 + Delphes 3
+#
+# The real data of study1 (ATLAS Open Data 2015+2016 exactly-4-lepton skim,
+# record 93924) is deliberately absent. It is read over XRootD, it carries no
+# generator weight, and it is not part of the loop tests.
+#
+# Paths are relative to the repository root, resolved from the card directory.
+#
+# Every sample names the .root structure it is stored in. Together with the
+# backend this selects the loop, so `delphes` with backend pyroot is read by
+# hepdataset.loops.pyroot.delphes.adaptive.
+#
+
+Signal:
+
+  ggH_4e:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0001048          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/ggH_4e_LO/Events/test1/tag_1_delphes_events.root
+
+  ggH_4mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0001048          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/ggH_4mu_LO/Events/test1/tag_1_delphes_events.root
+
+  ggH_2e2mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0001837          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/ggH_2e2mu_LO/Events/test1/tag_1_delphes_events.root
+
+
+Background:
+
+  ggZZ_4e:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.001187           # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/ggZZ_4e_LO/Events/test1_decayed_1/tag_1_delphes_events.root
+
+  ggZZ_4mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.001187           # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/ggZZ_4mu_LO/Events/test1_decayed_1/tag_1_delphes_events.root
+
+  ggZZ_2e2mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.002374           # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/ggZZ_2e2mu_LO/Events/test1_decayed_1/tag_1_delphes_events.root
+
+  qqZZ_4e:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.008266           # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/qqZZ_4e_LO/Events/test1/tag_1_delphes_events.root
+
+  qqZZ_4mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.008277           # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/qqZZ_4mu_LO/Events/test1/tag_1_delphes_events.root
+
+  qqZZ_2e2mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.01616            # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/study1/qqZZ_2e2mu_LO/Events/test1/tag_1_delphes_events.root
+
+  ttZ_4e:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0001723          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/common/ttZ_4e_LO/Events/test1/tag_1_delphes_events.root
+
+  ttZ_4mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.000172           # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/common/ttZ_4mu_LO/Events/test1/tag_1_delphes_events.root
+
+  ttZ_2e2mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0003441          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/common/ttZ_2e2mu_LO/Events/test1/tag_1_delphes_events.root
+
+  VVZ_4e:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0001085          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/common/VVZ_4e_LO/Events/test1/tag_1_delphes_events.root
+
+  VVZ_4mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0001081          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/common/VVZ_4mu_LO/Events/test1/tag_1_delphes_events.root
+
+  VVZ_2e2mu:
+    inclusive_cross_section: null
+    fiducial_cross_section: 0.0002143          # [pb]
+    fiducial_cross_section_err_high: 0.0
+    fiducial_cross_section_err_low: 0.0
+    flat_k_factor: 1.0
+    differential_k_factors: null
+    format: delphes
+    files:
+      - examples/common/VVZ_2e2mu_LO/Events/test1/tag_1_delphes_events.root

@@ -1,8 +1,8 @@
-"""Unit tests for the branch-card reader: hepdataset.core.branches_reader."""
+"""Unit tests for the branch-card reader: hepdataset.branches_reader."""
 
 import pytest
 
-from hepdataset.core.branches_reader import BranchesHandler
+from hepdataset.branches_reader import BranchesHandler
 
 from conftest import TESTS_DIR, REPO_DIR
 
@@ -14,7 +14,7 @@ def default_config():
 
 @pytest.fixture
 def packaged_config():
-    return REPO_DIR / "src" / "defaults" / "branches_config_minimal.yml"
+    return REPO_DIR / "src" / "branches_reader" / "default_card.yml"
 
 
 def _config(tmp_path, text):
@@ -215,7 +215,7 @@ multi-objects:
 
     @staticmethod
     def test_maximal_card_enables_mt2_for_configured_jet_pairs():
-        maximal_config = REPO_DIR / "src" / "defaults" / "branches_config_maximal.yml"
+        maximal_config = REPO_DIR / "src" / "branches_reader" / "config_card_maximal.yml"
         handler = BranchesHandler(str(maximal_config))
         assert handler.is_valid()
         assert "Jet" in handler.multiObjects_mt2_object_types

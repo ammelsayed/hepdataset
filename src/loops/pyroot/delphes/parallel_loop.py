@@ -6,9 +6,9 @@ import subprocess
 from multiprocessing import get_context
 from concurrent.futures import ProcessPoolExecutor, FIRST_COMPLETED, wait
 from tqdm import tqdm
-from ..core.delphes_utilis   import build_chain, count_entries
-from ..core.object_selection import ObjectSelector
-from ..core.event_selection  import EventSelector
+from .delphes_utilis               import build_chain, count_entries
+from hepdataset.object_selection   import ObjectSelector
+from hepdataset.event_selection    import EventSelector
 from .loop_utilis            import check_loop_args
 
 
@@ -269,6 +269,7 @@ def run_in_parallel(
         split_argrs["end_entry"] = start_entry + e
         
         split_argrs["collect_summary"] = True
+        split_argrs["write_metadata"] = False
 
         if merge_method == 2:
             # Workers write their chunk to the destination layout with a

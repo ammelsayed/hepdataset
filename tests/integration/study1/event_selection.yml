@@ -1,0 +1,40 @@
+#
+# Event selection card for the study1 four-lepton integration tests.
+#
+# Variables available to a requirement
+#
+#   nL    total number of leptons, flavour blind
+#   nEle  number of electrons
+#   nMu   number of muons
+#   QL    absolute total charge of the leptons
+#   nFatJ number of fat-jets
+#   nJ    number of small-R jets, not filled yet
+#   nBJ   number of b-jets, not filled yet
+#   nCJ   number of c-jets, not filled yet
+#   nTauJ number of tau-jets, not filled yet
+#
+# study1 applies no jet veto. The three channels are the two opposite-sign
+# same-flavour pairs that make up the four-lepton final state, written in
+# terms of the lepton flavour counts and the total charge, which has to
+# vanish for two such pairs.
+#
+# Object selection is left at its default card, so the leptons that arrive
+# here are already the default-selected ones.
+#
+
+Channels:
+
+# ===============================================================
+  4L:
+
+    Regions:
+
+      4e:
+        requirement: (nEle == 4) & (QL == 0)
+
+      4mu:
+        requirement: (nMu == 4) & (QL == 0)
+
+      2e2mu:
+        requirement: (nEle == 2) & (nMu == 2) & (QL == 0)
+# ===============================================================

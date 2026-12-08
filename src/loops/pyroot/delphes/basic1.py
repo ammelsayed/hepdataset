@@ -11,46 +11,33 @@ import ROOT
 import math
 import numpy as np
 from tqdm import tqdm
-from delphes import load_delphes, build_chain
-from kinematics import DeltaR, DeltaPhi, DeltaEta
-from object_selection import select_objects
-from loop_utilis import apply_loop_defaults, check_start_end_entries, get_event_weight, prepare_output_dir
+from .delphes_utilis              import load_delphes, build_chain
+from hepdataset.kinematics         import DeltaR, DeltaPhi, DeltaEta
+from hepdataset.object_selection   import ObjectSelector
+from .loop_utilis                  import check_loop_args
 from itertools import combinations
 from tabulate import tabulate
 
 def loop_tree(**loop_args):
-    loop_args = apply_loop_defaults(loop_args)
 
     inputRootFile = loop_args["inputRootFile"]
     treeName      = loop_args["treeName"]
     show_progress = loop_args["show_progress"]
     debug_loop    = loop_args["debug_loop"]
-    output_dir    = loop_args["output_dir"]
     output_file_name = loop_args["output_file_name"]
 
     # Read the input file
     Chain = build_chain(inputRootFile)
     TreeReader = ROOT.ExRootTreeReader(Chain)
 
-    # basic checks
-    numberOfEntries = TreeReader.GetEntries()
-    start_entry, end_entry = check_start_end_entries(numberOfEntries, loop_args["start_entry"], loop_args["end_entry"])
-    numberOfProcessedEntries = end_entry - start_entry
-    eventWeight = get_event_weight(
-        loop_args["eventWeight"],
-        loop_args["cross_section"],
-        loop_args["luminosity"],
-        numberOfProcessedEntries,
-        numberOfEntries,
-    )
-    output_dir = prepare_output_dir(output_dir, loop_args["overwrite"])
+    # Fill defaults, validate entries, compute weight, prepare output dir, print summary
+    loop_args = check_loop_args(loop_args, TreeReader.GetEntries())
+    start_entry, end_entry = loop_args["start_entry"], loop_args["end_entry"]
+    eventWeight = loop_args["eventWeight"]
+    output_dir = loop_args["output_dir"]
+
     if output_dir is not None and not output_file_name.endswith(".root"):
         raise ValueError("output_file_name must end with .root!")
-    if show_progress:
-        print(f"Reading ROOT file: {inputRootFile}")
-        print(f"Total events in file: {numberOfEntries}")
-        print(f"Processing events: {start_entry} to {end_entry - 1} ({numberOfProcessedEntries} events)")
-        print(f"Event weight: {eventWeight}")
     
     # Branches to read
     Electron_branch  = TreeReader.UseBranch("Electron")
@@ -60,6 +47,9 @@ def loop_tree(**loop_args):
     MissingET_branch = TreeReader.UseBranch("MissingET")
     ScalarHT_branch  = TreeReader.UseBranch("ScalarHT")
     Weight_branch    = TreeReader.UseBranch("Weight")
+
+    # Object selection
+    objSel = ObjectSelector()
 
     # Setup the tree
     tree = ROOT.TTree(treeName, treeName)
@@ -94,7 +84,10 @@ def loop_tree(**loop_args):
         b["weight"][0] = 0.0
 
         # Object selection
-        selected_objects = select_objects(FatJet_branch, Electron_branch, Muon_branch)
+        selected_objects = objSel.Select(
+            Muon_branch, Electron_branch, FatJet_branch, Jet_branch,
+            event_weight = eventWeight,
+        )
         goodFatJets = selected_objects["goodFatJets"]
         goodLeptons = selected_objects["goodLeptons"]
 
@@ -146,7 +139,10 @@ def loop_tree(**loop_args):
     else:
         return tree
 
-if __name__ == "__main__":
-    from loop_utilis import run_loop_cli
+def main():
+    from .loop_utilis import run_loop_cli
     load_delphes()
-    run_loop_cli(loop_tree)
+    return run_loop_cli(loop_tree)
+
+if __name__ == "__main__":
+    main()

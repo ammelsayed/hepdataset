@@ -17,6 +17,17 @@ class _FakeModule:
         self.calls.append((args, kwargs))
         return self._return_value
 
+    # the check_* subcommands dispatch to same-named functions in one module
+    def __getattr__(self, name):
+        if not name.startswith("check_"):
+            raise AttributeError(name)
+
+        def _call(*args, **kwargs):
+            self.calls.append((args, kwargs))
+            return self._return_value
+
+        return _call
+
 
 @pytest.fixture
 def fake_module(monkeypatch):
@@ -32,46 +43,56 @@ def fake_module(monkeypatch):
 
 
 def test_no_args_prints_help(capsys, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["hepdataset"])
+    monkeypatch.setattr(sys, "argv", ["hepds"])
     assert cli.main() == 0
-    assert "Available subcommands" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "production" in out
+    assert "check_samples" in out
 
 
 def test_help_flag_prints_help(capsys, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["hepdataset", "--help"])
+    monkeypatch.setattr(sys, "argv", ["hepds", "--help"])
     assert cli.main() == 0
     out = capsys.readouterr().out
-    assert "Available subcommands" in out
-    assert "adaptive_delphes" in out
+    assert "Available" not in out  # the grouped listing replaces the flat one
+    assert "pyroot.delphes.adaptive" in out
 
 
 def test_unknown_first_arg_routes_to_make(fake_module, monkeypatch):
     module, seen = fake_module
-    monkeypatch.setattr(sys, "argv", ["hepdataset", "my_card.yml", "--output-dir", "out"])
+    monkeypatch.setattr(sys, "argv", ["hepds", "my_card.yml", "--output-dir", "out"])
     assert cli.main() == 41
     assert seen == ["hepdataset.make_dataset"]
-    assert sys.argv == ["hepdataset make", "my_card.yml", "--output-dir", "out"]
+    assert sys.argv == ["hepds make", "my_card.yml", "--output-dir", "out"]
 
 
 def test_recognized_subcommand_dispatches(fake_module, monkeypatch):
     module, seen = fake_module
     monkeypatch.setattr(
-        sys, "argv", ["hepdataset", "samples_reader", "--print", "card.yml"]
+        sys, "argv", ["hepds", "check_samples", "--no-table", "card.yml"]
     )
     assert cli.main() == 41
-    assert seen == ["hepdataset.samples_reader"]
-    assert sys.argv == ["hepdataset samples_reader", "--print", "card.yml"]
+    assert seen == ["hepdataset.checks"]
+    assert sys.argv == ["hepds check_samples", "--no-table", "card.yml"]
+
+
+def test_check_subcommands_share_one_module(fake_module, monkeypatch):
+    module, seen = fake_module
+    for name in ("check_samples", "check_features", "check_eventsel", "check_objectsel"):
+        monkeypatch.setattr(sys, "argv", ["hepds", name])
+        assert cli.main() == 41
+    assert seen == ["hepdataset.checks"] * 4
 
 
 def test_none_return_treated_as_zero(fake_module, monkeypatch):
     module, seen = fake_module
     module._return_value = None
-    monkeypatch.setattr(sys, "argv", ["hepdataset", "merge_samples", "output/"])
+    monkeypatch.setattr(sys, "argv", ["hepds", "merge_samples", "output/"])
     assert cli.main() == 0
 
 
 def test_zero_return_passes_through(fake_module, monkeypatch):
     module, seen = fake_module
     module._return_value = 0
-    monkeypatch.setattr(sys, "argv", ["hepdataset", "adaptive_delphes"])
+    monkeypatch.setattr(sys, "argv", ["hepds", "pyroot.delphes.adaptive"])
     assert cli.main() == 0

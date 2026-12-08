@@ -9,8 +9,6 @@ HepDataset/
 HepDatasetSplitFlavour/
 *.pid
 
-src/utils/*
-
 examples/study2/zz_incl_4L/**
 !examples/study2/zz_incl_4L/**/
 !examples/study2/zz_incl_4L/**/*.root
@@ -48,3 +46,6 @@ nsqso_born.inc
 
 # Ignore .eps files from diagrams drawing
 *.eps
+
+# parsed-card cache written next to a samples card
+*.out.json
