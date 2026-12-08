@@ -12,7 +12,8 @@ than continued.
 
 ## [0.1.1] - 2026-12-08
 
-Development release, not the official one.
+Second release of the restarted line. It adds the version flag that 0.1.0 was
+missing.
 
 ### Added
 
