@@ -11,8 +11,7 @@ so the files can later be normalised to an integrated luminosity.
 Everything is driven from the command line through `hepds`.
 
 ```{toctree}
-:maxdepth: 2
-:caption: Contents
+:maxdepth: 1
 
 install
 cli

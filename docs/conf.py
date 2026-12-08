@@ -42,5 +42,22 @@ autodoc_default_options = {
     "show-inheritance": True,
 }
 
-html_theme = "sphinx_rtd_theme"
+html_theme = "pydata_sphinx_theme"
 html_title = "hepdataset"
+
+html_theme_options = {
+    "github_url": "https://github.com/ammelsayed/hepdataset",
+    "use_edit_page_button": True,
+    "show_toc_level": 2,
+    "navbar_end": ["theme-switcher", "navbar-icon-links"],
+    "footer_start": ["copyright"],
+    "footer_end": ["sphinx-version"],
+}
+
+# Used by the edit button to build the link to the page on GitHub.
+html_context = {
+    "github_user": "ammelsayed",
+    "github_repo": "hepdataset",
+    "github_version": "main",
+    "doc_path": "docs",
+}
