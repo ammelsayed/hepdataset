@@ -10,12 +10,14 @@ than continued.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
 ### Added
 
 - `hepds --version`, which prints the version of the installed distribution and
   is read from the package metadata rather than a constant in the source tree.
 
-## [0.1.0]
+## [0.1.0] - 2026-12-08
 
 First release of the restarted line. It carries the restructure of the source
 tree and the command line that replaced the individual scripts.
