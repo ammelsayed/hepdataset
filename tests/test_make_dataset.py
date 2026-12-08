@@ -40,7 +40,22 @@ class TestLoadLoop:
 
         result = md._load_loop("adaptive_delphes")
         assert result is sentinel
-        assert imported == [(".loops.adaptive_delphes", "hepdataset")]
+        assert imported == [(".loops.pyroot.delphes.adaptive", "hepdataset")]
+
+    @staticmethod
+    def test_accepts_dotted_path(monkeypatch):
+        imported = []
+
+        class FakeModule:
+            loop_tree = "tree"
+
+        def fake_import(name, package=None):
+            imported.append(name)
+            return FakeModule
+
+        monkeypatch.setattr(md.importlib, "import_module", fake_import)
+        assert md._load_loop("pyroot.delphes.basic3") == "tree"
+        assert imported == [".loops.pyroot.delphes.basic3"]
 
     @staticmethod
     def test_works_with_extension(monkeypatch):
@@ -55,4 +70,4 @@ class TestLoadLoop:
 
         monkeypatch.setattr(md.importlib, "import_module", fake_import)
         assert md._load_loop("adaptive_delphes.py") == "tree"
-        assert imported == [".loops.adaptive_delphes"]
+        assert imported == [".loops.pyroot.delphes.adaptive"]

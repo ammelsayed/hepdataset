@@ -15,15 +15,25 @@ def resolve_category_name(category):
     return "bkg" if cat == "background" else "sig" if cat == "signal" else "Unknown"
 
 def _load_loop(name):
-    """Import a hepdataset.loops module and return its loop_tree."""
-    module = importlib.import_module(f".loops.{Path(name).stem}", package=__package__)
+    """Import a loop module by its dotted path under hepdataset.loops.
+
+    Accepts the fully qualified form, ``pyroot.delphes.adaptive``, or a legacy
+    bare stage name such as ``adaptive_delphes``.
+    """
+    name = str(name)
+    if name.endswith(".py"):
+        name = name[:-3]
+    if "." not in name:
+        stage = name[:-len("_delphes")] if name.endswith("_delphes") else name
+        name = f"pyroot.delphes.{stage}"
+    module = importlib.import_module(f".loops.{name}", package=__package__)
     return module.loop_tree
 
 def make_dataset(
     samples_file,
     branches_config_file = None, 
     output_dir = "HEPDataset", 
-    loop_method = "adaptive_delphes",
+    loop_method = "pyroot.delphes.adaptive",
     working_luminosity = 400.0,
     run_parallel = True, 
     merge_proc_samples = False,
@@ -33,11 +43,11 @@ def make_dataset(
     ):
 
     # Import the required libraries
-    from .samples_reader          import SamplesReader
-    from .core.delphes_utilis     import load_delphes
-    from .loops.parallel_loop     import run_in_parallel, hadd_files
-    from .core.object_selection   import ObjectSelector
-    from .core.event_selection    import EventSelector
+    from .samples_reader                        import SamplesReader
+    from .loops.pyroot.delphes.delphes_utilis   import load_delphes
+    from .loops.pyroot.delphes.parallel_loop    import run_in_parallel, hadd_files
+    from .object_selection                      import ObjectSelector
+    from .event_selection                       import EventSelector
 
     # Read samples
     print("Reading the samples file ...")
@@ -46,7 +56,7 @@ def make_dataset(
     # Read the branches configuration file.
     if branches_config_file is None:
         branches_config_file = str(
-            resource_files("hepdataset").joinpath("defaults/branches_config.yml")
+            resource_files("hepdataset.branches_reader").joinpath("default_card.yml")
         )
         print(f"Using packaged default branches configuration file at: {branches_config_file}")
     else:
@@ -182,7 +192,7 @@ def main():
     p.add_argument("--branches-config-file", default=None)
     p.add_argument("--output-dir", default = "HEPDataset", help="Output directory.")
     p.add_argument("--working-luminosity", type=float, default=400.0)
-    p.add_argument("--loop-method", default="adaptive_delphes")
+    p.add_argument("--loop-method", default="pyroot.delphes.adaptive")
     p.add_argument("--merge-proc-samples", action="store_true")
     p.add_argument("--max-workers", type=int, default=None)
     p.add_argument("--n-chunks", type=int, default=None)

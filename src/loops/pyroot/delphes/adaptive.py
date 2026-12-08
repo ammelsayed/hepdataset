@@ -4,16 +4,18 @@ import ROOT
 import numpy as np
 from tqdm import tqdm
 from mt2 import mt2
-from ..core.delphes_utilis   import build_chain
-from ..core.object_selection import ObjectSelector
-from ..core.event_selection  import EventSelector
-from ..core.branches_reader  import BranchesHandler
-from .loop_utilis            import check_loop_args
-from ..core.kinematics       import EventShapes, Centrality, MtW
+from .delphes_utilis               import build_chain
+from hepdataset.object_selection   import ObjectSelector
+from hepdataset.event_selection    import EventSelector
+from hepdataset.branches_reader    import BranchesHandler
+from .loop_utilis                  import check_loop_args
+from hepdataset.kinematics         import EventShapes, Centrality, MtW
 
 def loop_tree(**loop_args):
     inputRootFile = loop_args["inputRootFile"]
     collect_summary = loop_args.pop("collect_summary", False)
+    # A worker returns trees only when asked; the orchestrator reads paths instead
+    return_trees = loop_args.pop("return_trees", True)
 
     # Read the input file
     Chain = build_chain(inputRootFile)
@@ -48,7 +50,7 @@ def loop_tree(**loop_args):
     int_branch_names = BR.get_int_branch_names()
 
     # Analysis channel bookkeeping
-    eventSel = EventSelector(splitByFlavour=split_by_flavour)
+    eventSel = EventSelector()
     ac_keys, ac_dict = eventSel.ac_keys, eventSel.ac_dict
 
     # Initialize object selector
@@ -481,7 +483,7 @@ def loop_tree(**loop_args):
 
 
 def main():
-    from ..core.delphes_utilis import load_delphes
+    from .delphes_utilis import load_delphes
     from .loop_utilis          import run_loop_cli
     load_delphes()
     return run_loop_cli(loop_tree)

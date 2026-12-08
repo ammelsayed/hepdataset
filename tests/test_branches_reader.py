@@ -1,8 +1,8 @@
-"""Unit tests for the branch-card reader: hepdataset.core.branches_reader."""
+"""Unit tests for the branch-card reader: hepdataset.branches_reader."""
 
 import pytest
 
-from hepdataset.core.branches_reader import BranchesHandler
+from hepdataset.branches_reader import BranchesHandler
 
 from conftest import TESTS_DIR, REPO_DIR
 

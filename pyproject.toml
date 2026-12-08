@@ -78,21 +78,42 @@ addopts = "-ra"
 [tool.setuptools]
 packages = [
     "hepdataset",
-    "hepdataset.core",
+    "hepdataset.branches_reader",
+    "hepdataset.event_selection",
+    "hepdataset.kinematics",
     "hepdataset.loops",
+    "hepdataset.loops.pyroot",
+    "hepdataset.loops.pyroot.delphes",
+    "hepdataset.loops.root",
+    "hepdataset.loops.root.delphes",
+    "hepdataset.loops.uproot",
+    "hepdataset.object_selection",
+    "hepdataset.samples_reader",
     "hepdataset.utils",
 ]
 
 [tool.setuptools.package-dir]
 hepdataset = "src"
-"hepdataset.core" = "src/core"
+"hepdataset.branches_reader" = "src/branches_reader"
+"hepdataset.event_selection" = "src/event_selection"
+"hepdataset.kinematics" = "src/kinematics"
 "hepdataset.loops" = "src/loops"
+"hepdataset.loops.pyroot" = "src/loops/pyroot"
+"hepdataset.loops.pyroot.delphes" = "src/loops/pyroot/delphes"
+"hepdataset.loops.root" = "src/loops/root"
+"hepdataset.loops.root.delphes" = "src/loops/root/delphes"
+"hepdataset.loops.uproot" = "src/loops/uproot"
+"hepdataset.object_selection" = "src/object_selection"
+"hepdataset.samples_reader" = "src/samples_reader"
 "hepdataset.utils" = "src/utils"
 
 [tool.setuptools.package-data]
-hepdataset = [
-    "defaults/*.yml",
-]
+"hepdataset.branches_reader" = ["*.yml"]
+"hepdataset.event_selection" = ["*.yml"]
+"hepdataset.object_selection" = ["*.yml"]
+"hepdataset.samples_reader" = ["*.yml"]
+"hepdataset.loops.root.delphes" = ["*.cpp"]
+"hepdataset.utils" = ["*.C"]
 
 [tool.setuptools.exclude-package-data]
 "*" = ["*.pyc", "*.so", "*.dll", "*.dylib", "__pycache__"]

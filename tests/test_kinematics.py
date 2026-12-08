@@ -1,4 +1,4 @@
-"""Tests for the pure-Python/numba kinematics in hepdataset.core.kinematics."""
+"""Tests for the pure-Python/numba kinematics in hepdataset.kinematics."""
 
 import math
 
@@ -6,7 +6,7 @@ import pytest
 
 numpy = pytest.importorskip("numpy")
 pytest.importorskip("numba")
-kin = pytest.importorskip("hepdataset.core.kinematics")
+kin = pytest.importorskip("hepdataset.kinematics")
 
 np = numpy
 

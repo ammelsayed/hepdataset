@@ -42,7 +42,7 @@ def test_help_flag_prints_help(capsys, monkeypatch):
     assert cli.main() == 0
     out = capsys.readouterr().out
     assert "Available subcommands" in out
-    assert "adaptive_delphes" in out
+    assert "pyroot.delphes.adaptive" in out
 
 
 def test_unknown_first_arg_routes_to_make(fake_module, monkeypatch):
@@ -73,5 +73,5 @@ def test_none_return_treated_as_zero(fake_module, monkeypatch):
 def test_zero_return_passes_through(fake_module, monkeypatch):
     module, seen = fake_module
     module._return_value = 0
-    monkeypatch.setattr(sys, "argv", ["hepdataset", "adaptive_delphes"])
+    monkeypatch.setattr(sys, "argv", ["hepdataset", "pyroot.delphes.adaptive"])
     assert cli.main() == 0

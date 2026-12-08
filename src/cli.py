@@ -12,13 +12,13 @@ from importlib import import_module
 
 
 SUBCOMMANDS = {
-    "make":             ("hepdataset.make_dataset",           "main"),
-    "samples_reader":   ("hepdataset.samples_reader",         "main"),
-    "merge_samples":    ("hepdataset.merge_samples",          "main"),
-    "basic1_delphes":   ("hepdataset.loops.basic1_delphes",   "main"),
-    "basic2_delphes":   ("hepdataset.loops.basic2_delphes",   "main"),
-    "basic3_delphes":   ("hepdataset.loops.basic3_delphes",   "main"),
-    "adaptive_delphes": ("hepdataset.loops.adaptive_delphes", "main"),
+    "make":                    ("hepdataset.make_dataset",                  "main"),
+    "samples_reader":          ("hepdataset.samples_reader",                "main"),
+    "merge_samples":           ("hepdataset.utils.merge_samples",           "main"),
+    "pyroot.delphes.basic1":   ("hepdataset.loops.pyroot.delphes.basic1",   "main"),
+    "pyroot.delphes.basic2":   ("hepdataset.loops.pyroot.delphes.basic2",   "main"),
+    "pyroot.delphes.basic3":   ("hepdataset.loops.pyroot.delphes.basic3",   "main"),
+    "pyroot.delphes.adaptive": ("hepdataset.loops.pyroot.delphes.adaptive", "main"),
 }
 
 

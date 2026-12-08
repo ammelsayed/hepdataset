@@ -1,5 +1,5 @@
 from pathlib import Path
-from event_selection import EventSelector
+from hepdataset.event_selection import EventSelector
 
 input_dir = Path("HepDataSet_0to3L_SplitByLeptonFlavour").resolve()
 

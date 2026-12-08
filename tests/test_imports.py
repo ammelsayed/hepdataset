@@ -23,7 +23,7 @@ def test_make_dataset_function():
 def test_public_modules_importable():
     import hepdataset.cli
     import hepdataset.make_dataset
-    import hepdataset.merge_samples
+    import hepdataset.utils.merge_samples
     import hepdataset.samples_reader
 
     assert hepdataset.cli.SUBCOMMANDS is not None
@@ -36,9 +36,9 @@ def test_cli_subcommand_list():
         "make",
         "samples_reader",
         "merge_samples",
-        "basic1_delphes",
-        "basic2_delphes",
-        "basic3_delphes",
-        "adaptive_delphes",
+        "pyroot.delphes.basic1",
+        "pyroot.delphes.basic2",
+        "pyroot.delphes.basic3",
+        "pyroot.delphes.adaptive",
     }
     assert set(SUBCOMMANDS) == expected
