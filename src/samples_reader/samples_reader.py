@@ -16,6 +16,15 @@ from tqdm import tqdm
 ######################################################
 #######################################################
 
+# Every sample names the .root structure it is stored in. The name selects the
+# loop implementation (loops/<backend>/<format>/) and the name of the tree the
+# reader looks for when it counts events.
+FORMAT_TREE_NAMES = {
+    "delphes": "Delphes",
+}
+DEFAULT_FORMAT = "delphes"
+SUPPORTED_FORMATS = tuple(FORMAT_TREE_NAMES)
+
 # def inspect(data):
 #     for category, processes in data.items():
 #         for proc_name, proc_info in processes.items():
@@ -78,6 +87,10 @@ def inspect(data):
 
 def print_table(data, fmt="plain", lumi = 400):
 
+    # The cards store cross sections in pb; the tables and the event weight of
+    # the loop are in fb, so both are converted here.
+    PB_TO_FB = 1000.0
+
     if fmt == "plain":
         header = f"{'Process':<20} {'N_gen':>8} {'sigma [fb]':>10} {'+err':>8} {'-err':>8} {'K_F':>6} {'w_i':>10}"
         print("=" * len(header))
@@ -89,9 +102,9 @@ def print_table(data, fmt="plain", lumi = 400):
             print("-" * len(header))
             for name, info in processes.items():
                 nb_events = info['nb_events'] 
-                sigma     = info['fiducial_cross_section']   
-                sigma_eh  = info['fiducial_cross_section_err_high'] 
-                sigma_el  = info['fiducial_cross_section_err_low']  
+                sigma     = info['fiducial_cross_section'] * PB_TO_FB
+                sigma_eh  = info['fiducial_cross_section_err_high'] * PB_TO_FB
+                sigma_el  = info['fiducial_cross_section_err_low'] * PB_TO_FB
                 k_factor  = info['flat_k_factor']
                 w         = (sigma * k_factor * lumi) / nb_events
                 print(f"{name:<20} {nb_events:>8,} {sigma:>10.5f} {sigma_eh:>8.5f} {sigma_el:>8.5f} {k_factor:>6.3f} {w:>10.5g}")
@@ -104,9 +117,9 @@ def print_table(data, fmt="plain", lumi = 400):
         for category, processes in data.items():
             rows.append([f"**{category}**", "", "", "", "", "", ""])
             for name, info in processes.items():
-                s  = info['fiducial_cross_section']    
-                sh = info['fiducial_cross_section_err_high'] 
-                sl = info['fiducial_cross_section_err_low']  
+                s  = info['fiducial_cross_section'] * PB_TO_FB
+                sh = info['fiducial_cross_section_err_high'] * PB_TO_FB
+                sl = info['fiducial_cross_section_err_low'] * PB_TO_FB  
                 k  = info['flat_k_factor']
                 n  = info['nb_events']
                 w  = (s * k * lumi) / n 
@@ -150,9 +163,9 @@ def print_table(data, fmt="plain", lumi = 400):
             out.append(r"\midrule")   
             for name, info in processes.items():
                 nb_events = info['nb_events']
-                sigma     = info['fiducial_cross_section']      
-                sigma_eh  = info['fiducial_cross_section_err_high']
-                sigma_el  = info['fiducial_cross_section_err_low'] 
+                sigma     = info['fiducial_cross_section'] * PB_TO_FB
+                sigma_eh  = info['fiducial_cross_section_err_high'] * PB_TO_FB
+                sigma_el  = info['fiducial_cross_section_err_low'] * PB_TO_FB 
                 k_factor  = info['flat_k_factor']
                 w         = (sigma * k_factor * lumi) / nb_events
                 sigma_str = fmt_with_err(sigma, sigma_eh, sigma_el)
@@ -231,14 +244,14 @@ class SamplesReader:
     #     except Exception:
     #         return 0
 
-    def get_nb_events(self, file_path):
+    def get_nb_events(self, file_path, tree_name="Delphes"):
         # ROOT's TTree::GetEntries() is C++ and reads only the header;
         # orders of magnitude faster than uproot for this specific call
         f = TFile.Open(file_path)
         try:
             if not f or f.IsZombie():
                 return 0
-            t = f.Get("Delphes")
+            t = f.Get(tree_name)
             return t.GetEntries() if t else 0
         finally:
             if f and not f.IsZombie():
@@ -339,10 +352,26 @@ class SamplesReader:
                     to_remove.append((category, proc_name))
                     continue
                 
+                # The .root structure decides which loop implementation reads
+                # this sample, so it is resolved before anything is opened.
+                if 'format' not in proc_info or proc_info['format'] is None:
+                    print(f"Warning: '{proc_name}' in '{category}' is missing 'format'. Assuming '{DEFAULT_FORMAT}'.")
+                    proc_info['format'] = DEFAULT_FORMAT
+                fmt = str(proc_info['format']).strip().lower()
+                if fmt not in FORMAT_TREE_NAMES:
+                    raise ValueError(
+                        f"'{proc_name}' in '{category}' declares the unsupported .root structure "
+                        f"'{proc_info['format']}'. Supported: {', '.join(SUPPORTED_FORMATS)}."
+                    )
+                proc_info['format'] = fmt
+
                 # Read the number of events
                 msg = "Calculating total number of events"
+                tree_name = FORMAT_TREE_NAMES[fmt]
                 print(f"\r{msg:<40} {status}", end=end, flush=True)
-                proc_info['nb_events'] = sum(self.get_nb_events(f) for f in proc_info['files'])
+                proc_info['nb_events'] = sum(
+                    self.get_nb_events(f, tree_name) for f in proc_info['files']
+                )
                    
                 
                 # Check for the cross section data and the k-factors
