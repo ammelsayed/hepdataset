@@ -15,6 +15,12 @@ hepds make <samples.yml>  <object_selection.yml>  <event_selection.yml>  <readou
 ```
 The object-selection card is accepted and ignored until object selection is implemented.
 
+Print the installed version with
+
+```bash
+hepds --version
+```
+
 The avalibale backends are:
 ```bash
 --backend={root, pyroot, uproot}

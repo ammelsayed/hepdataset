@@ -58,6 +58,31 @@ def test_help_flag_prints_help(capsys, monkeypatch):
     assert "pyroot.delphes.adaptive" in out
 
 
+def test_version_flag_prints_version(capsys, monkeypatch):
+    monkeypatch.setattr(cli, "package_version", lambda name: "0.1.0")
+    monkeypatch.setattr(sys, "argv", ["hepds", "--version"])
+    assert cli.main() == 0
+    assert capsys.readouterr().out.strip() == "hepds 0.1.0"
+
+
+def test_version_flag_never_reaches_make(fake_module, capsys, monkeypatch):
+    module, seen = fake_module
+    monkeypatch.setattr(sys, "argv", ["hepds", "--version"])
+    assert cli.main() == 0
+    assert seen == []
+    assert "hepds " in capsys.readouterr().out
+
+
+def test_version_flag_without_installed_package(capsys, monkeypatch):
+    def missing(name):
+        raise cli.PackageNotFoundError(name)
+
+    monkeypatch.setattr(cli, "package_version", missing)
+    monkeypatch.setattr(sys, "argv", ["hepds", "--version"])
+    assert cli.main() == 0
+    assert capsys.readouterr().out.strip() == "hepds unknown"
+
+
 def test_unknown_first_arg_routes_to_make(fake_module, monkeypatch):
     module, seen = fake_module
     monkeypatch.setattr(sys, "argv", ["hepds", "my_card.yml", "--output-dir", "out"])
