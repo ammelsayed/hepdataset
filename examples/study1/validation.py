@@ -87,6 +87,36 @@ processes = {
             "name"  : "qqZZ #rightarrow ee#mu#mu",
             "files" : "./qqZZ_2e2mu_LO/Events/test1/tag_1_delphes_events.root",
             "xsec_fb" : 0.01616 * 1e3
+        },
+        "ttZ_4e" : {
+            "name"  : "ttZ #rightarrow 4e",
+            "files" : "../common/ttZ_4e_LO/Events/test1/tag_1_delphes_events.root",
+            "xsec_fb" : 0.0001723 * 1e3   # pb, LogFiles/ttZ_4e_LO.log
+        },
+        "ttZ_4mu" : {
+            "name"  : "ttZ #rightarrow 4#mu",
+            "files" : "../common/ttZ_4mu_LO/Events/test1/tag_1_delphes_events.root",
+            "xsec_fb" : 0.000172 * 1e3    # pb, LogFiles/ttZ_4mu_LO.log
+        },
+        "ttZ_2e2mu" : {
+            "name"  : "ttZ #rightarrow ee#mu#mu",
+            "files" : "../common/ttZ_2e2mu_LO/Events/test1/tag_1_delphes_events.root",
+            "xsec_fb" : 0.0003441 * 1e3   # pb, LogFiles/ttZ_2e2mu_LO.log
+        },
+        "VVZ_4e" : {
+            "name"  : "VVZ #rightarrow 4e",
+            "files" : "../common/VVZ_4e_LO/Events/test1/tag_1_delphes_events.root",
+            "xsec_fb" : 0.0001085 * 1e3   # pb, LogFiles/VVZ_4e_LO.log
+        },
+        "VVZ_4mu" : {
+            "name"  : "VVZ #rightarrow 4#mu",
+            "files" : "../common/VVZ_4mu_LO/Events/test1/tag_1_delphes_events.root",
+            "xsec_fb" : 0.0001081 * 1e3   # pb, LogFiles/VVZ_4mu_LO.log
+        },
+        "VVZ_2e2mu" : {
+            "name"  : "VVZ #rightarrow ee#mu#mu",
+            "files" : "../common/VVZ_2e2mu_LO/Events/test1/tag_1_delphes_events.root",
+            "xsec_fb" : 0.0002143 * 1e3   # pb, LogFiles/VVZ_2e2mu_LO.log
         }
     },
     "Data": {
@@ -162,7 +192,7 @@ def loop_real_data(inputRootFile, trees, branches):
         Chain.SetBranchStatus(name, 1)
         Chain.SetBranchAddress(name, buf)
 
-    for entry in tqdm(range(Chain.GetEntries()), desc="Processing data .."):
+    for entry in tqdm(range(Chain.GetEntries()), desc="Processing Real Data .."):
         Chain.GetEntry(entry)
 
         # Object selection
@@ -246,7 +276,7 @@ def loop_mc_data(inputRootFile, trees, branches, xsec=1.0):
         TreeReader.ReadEntry(entry)
         sum_w += Weight_branch.At(0).Weight
 
-    for entry in tqdm(range(TreeReader.GetEntries()), desc="Processing .."):
+    for entry in tqdm(range(TreeReader.GetEntries()), desc="Processing MC Data .."):
         TreeReader.ReadEntry(entry)
         w_gen = xsec * Weight_branch.At(0).Weight / sum_w
 
@@ -360,7 +390,8 @@ def draw_histograms():
             stack = ROOT.THStack(f"stack_{ch}_{branch}", "")
             bkg_total = ROOT.TH1D(f"bkg_total_{ch}_{branch}", "", nb, lo, hi)
             bkg_total.Sumw2()
-            for proc in ("ggZZ", "qqZZ"):
+            # background keys are "<proc>_<ch>", so each prefix maps to one file per channel
+            for proc in ("ggZZ", "qqZZ", "ttZ", "VVZ"):
                 h = get_hist(data_dir / ch / f"bkg_{proc}_{ch}.root", branch, nb, lo, hi)
                 if h is None or h.GetEntries() == 0:
                     continue
@@ -458,18 +489,18 @@ def draw_histograms():
 
 def main():
 
-    # for cat, procs in processes.items():
-    #     tag = {"Signal": "sig", "Background": "bkg", "Data": "data"}[cat]
-    #     for key, proc in procs.items():
-    #         trees, buffers = {}, {}
-    #         for ch in channels:
-    #             trees[ch], buffers[ch] = book_tree(f"{tag}_{key}", float_branch_names=branches)
-    #         if cat == "Data":
-    #             loop_real_data(proc["files"], trees, buffers)
-    #         else:
-    #             loop_mc_data(proc["files"], trees, buffers, proc["xsec_fb"])
-    #         for ch, tree in trees.items():
-    #             write_tree(tree, out=f"./Validation/data/{ch}/{tag}_{key}.root")
+    for cat, procs in processes.items():
+        tag = {"Signal": "sig", "Background": "bkg", "Data": "data"}[cat]
+        for key, proc in procs.items():
+            trees, buffers = {}, {}
+            for ch in channels:
+                trees[ch], buffers[ch] = book_tree(f"{tag}_{key}", float_branch_names=branches)
+            if cat == "Data":
+                loop_real_data(proc["files"], trees, buffers)
+            else:
+                loop_mc_data(proc["files"], trees, buffers, proc["xsec_fb"])
+            for ch, tree in trees.items():
+                write_tree(tree, out=f"./Validation/data/{ch}/{tag}_{key}.root")
 
     draw_histograms()
 
