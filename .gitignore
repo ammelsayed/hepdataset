@@ -9,8 +9,6 @@ HepDataset/
 HepDatasetSplitFlavour/
 *.pid
 
-src/utils/*
-
 examples/study2/zz_incl_4L/**
 !examples/study2/zz_incl_4L/**/
 !examples/study2/zz_incl_4L/**/*.root
